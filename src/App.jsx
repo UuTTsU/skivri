@@ -153,6 +153,7 @@ const TodoList = () => {
 
     const [input, setInput] = useState('');
     const [newText, setNewText] = useState([]);
+    const [search, setSearch] = useState('');
 
     const addTodo = () => {
         if(input.trim() !== ''){
@@ -173,6 +174,9 @@ const TodoList = () => {
         );
     };
 
+    const searchTodo = newText.filter((item) =>
+        item.text.toLowerCase().includes(search.toLowerCase())
+    );
 
 
     return (
@@ -193,7 +197,7 @@ const TodoList = () => {
 
                 <div>
                     <div>
-                        {newText.map((item, index) => (
+                        {searchTodo.map((item, index) => (
                             <div key={index}>
                                 <h2 className={item.done ? "line-through" : "text-black"}>
                                     {item.text}
@@ -202,6 +206,15 @@ const TodoList = () => {
                                 </h2>
                             </div>
                         ))}
+                    </div>
+
+                    <div className="flex flex-col items-center justify-center h-full">
+                        <input
+                            type="text"
+                            placeholder="search a task..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
                     </div>
                 </div>
             </div>
