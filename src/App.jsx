@@ -1,0 +1,212 @@
+// import React, {useState} from 'react';
+//
+// const App = () => {
+//
+//     const [count, setCount] = useState(0);
+//     const [input, setInput] = useState('');
+//     const [visible, setVisible] = useState(true)
+//     const [isloggedin, setIsloggedin] = useState(false);
+//     const [enter, setEnter] = useState('')
+//     const [fruits, setFruits] = useState([]);
+//     const [colorChanger, setColorChanger] = useState(true)
+//
+//     const increase = () => {
+//         setCount(prevState => prevState + 1);
+//     }
+//
+//     const decrease = () => {
+//         setCount(prevState => prevState - 1);
+//     }
+//
+//     const reset = () => {
+//         setCount(0);
+//     }
+//
+//     const visibility = () => {
+//         setVisible(prevState => !prevState);
+//     }
+//
+//     const fruitFunc = () =>{
+//         if (enter.trim() !== '') {
+//             setFruits([...fruits, enter]);
+//             setEnter('');
+//         }
+//     }
+//
+//     const DeleteTask = (index) =>{
+//         setFruits(fruits.filter((_, i) => i !== index));
+//     }
+//
+//     const colorChang = () =>{
+//         setColorChanger(!colorChanger);
+//     }
+//
+//     const showAlert = () => {
+//         alert("Hello World!");
+//     };
+//
+//     return (
+//         <div>
+//             <div className="flex flex-col items-center justify-center h-full">
+//                 <h1 className="text-blue-500 p-3">{count}</h1>
+//                 <div className="flex flex-col items-center justify-center h-full gap-2">
+//                     <button onClick={increase} className="px-3 py-2 bg-green-300 text-white rounded-2xl " >Increase</button>
+//                     <button onClick={decrease} className="px-3 py-2 bg-red-300 rounded-2xl">Decrease</button>
+//                     <button onClick={reset} className="px-3 py-2 bg-yellow-300 rounded-2xl">Reset</button>
+//                 </div>
+//             </div>
+//
+//             <div>
+//                 <div className="flex flex-col items-center justify-center h-full m-4">
+//                     <input className="bg-blue-400 border-2 border-blue-500  px-2 py-3"
+//                            type="text"
+//                            value={input}
+//                            placeholder="Enter whatever you want"
+//                            onChange={(e) => setInput(e.target.value)}
+//                     />
+//                     <h2 className="text-red-500">
+//                         {input}
+//                     </h2>
+//                 </div>
+//             </div>
+//
+//             <div>
+//                 {visible && <h1 className="text-2xl text-blue-300">Hello World</h1>}
+//                 <button onClick={visibility} className="px-3 py-2 bg-blue-700 text-white rounded-2xl ">
+//                     {visible? 'Hide' : 'Show'}
+//                 </button>
+//             </div>
+//
+//             <div>
+//                 <h1>
+//                     {isloggedin ? 'Welcome Back' : 'Please log in again'}
+//                 </h1>
+//
+//                 <button onClick={() => setIsloggedin(!isloggedin)} className="px-3 py-2 bg-blue-700 text-white rounded-2xl ">
+//                     {isloggedin ? "Log out" : "Log in"}
+//                 </button>
+//             </div>
+//
+//             <div className="flex flex-col items-center justify-center h-full">
+//
+//                 <div className="flex flex-row items-center justify-center h-full gap-2">
+//                     <input className="bg-blue-400 border-2 border-blue-500  px-2 py-3 my-2"
+//                            type="text"
+//                            placeholder="Enter fruit"
+//                            value={enter}
+//                            onChange={(e) => setEnter(e.target.value)}
+//                     />
+//
+//                     <button className="bg-blue-700 border-2 border-blue-700  px-2 py-3 "
+//                             onClick={fruitFunc}>
+//                         Add fruit
+//                     </button>
+//                 </div>
+//
+//                 <div className="flex flex-col items-center justify-center h-full gap-3">
+//                     {fruits.map((fruit, index) =>
+//                         <li className="list-none flex row items-center justify-center h-full gap-2 " key={index}>
+//                             {fruit}
+//                             <button className="bg-red-700 border-2 border-red-700 rounded-2xl px-1 py-2 text-white "
+//                                     onClick={() => DeleteTask(index)}>Delate</button>
+//                         </li>
+//                     )}
+//
+//                 </div>
+//             </div>
+//
+//             <div className="flex flex-col items-center justify-center h-full my-4">
+//                 <div
+//                   className={` py-6 px-6
+//                     ${colorChanger? 'bg-blue-300' : 'bg-green-300'}
+//                   `}
+//                 >
+//                 </div>
+//
+//                 <button
+//                     onClick={colorChang}
+//                     className="mt-4 px-3 py-2 text-balck rounded-2xl border-1"
+//                 >
+//                     {colorChanger ? "switch to green" : "switch to blue"}
+//                 </button>
+//             </div>
+//
+//             <div className="flex flex-col items-center justify-center h-full">
+//                 <button
+//                     onClick={showAlert}
+//                     className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+//                 >
+//                     Alert Button
+//                 </button>
+//             </div>
+//         </div>
+//     );
+// }
+//
+//
+// export default App;
+
+
+import React, {useState} from 'react';
+
+const TodoList = () => {
+
+    const [input, setInput] = useState('');
+    const [newText, setNewText] = useState([]);
+
+    const addTodo = () => {
+        if(input.trim() !== ''){
+            setNewText([...newText, { text: input, done: false }]);
+            setInput('');
+        }
+    }
+
+    const removeTodo = (index) => {
+        setNewText(newText.filter((_, i) => i !== index));
+    }
+
+    const doneTodo = (index) => {
+        setNewText(
+            newText.map((item, i) =>
+                i === index ? { ...item, done: !item.done } : item
+            )
+        );
+    };
+
+
+
+    return (
+        <div>
+            <div className="flex flex-col items-center justify-center h-full">
+                <h1 className="text-4xl font-semibold text-gray-900">Just Do it.</h1>
+
+                <div>
+                    <input
+                    type="text"
+                    placeholder="Add a task...?"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    />
+
+                    <button onClick={addTodo}>I Got This!</button>
+                </div>
+
+                <div>
+                    <div>
+                        {newText.map((item, index) => (
+                            <div key={index}>
+                                <h2 className={item.done ? "line-through" : "text-black"}>
+                                    {item.text}
+                                    <button onClick={() => doneTodo(index)}>✔️</button>
+                                    <button onClick={() => removeTodo(index)}>❌</button>
+                                </h2>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default TodoList;
