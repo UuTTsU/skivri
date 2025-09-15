@@ -147,13 +147,14 @@
 // export default App;
 
 
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 
 const TodoList = () => {
 
     const [input, setInput] = useState('');
     const [newText, setNewText] = useState([]);
     const [search, setSearch] = useState('');
+
 
     const addTodo = () => {
         if(input.trim() !== ''){
@@ -174,9 +175,46 @@ const TodoList = () => {
         );
     };
 
+
     const searchTodo = newText.filter((item) =>
         item.text.toLowerCase().includes(search.toLowerCase())
     );
+
+
+    const API_BASE_URL = 'https://api.thecatapi.com/v1/images/search';
+    const API_KEY = import.meta.env.VITE_CAT_API_KEY;
+
+    const API_OPTIONS = {
+        method: 'GET',
+        headers: {
+            accept: 'application/json',
+            'x-api-key': API_KEY,
+            // an vwert Authorization: `Bearer ${API_KEY}`,
+        },
+    };
+
+    const [errorMessage, setErrorMessage] = useState('');
+    const [cats, setCats] = useState([]);
+
+    const fetchCats = async () => {
+        try {
+            const endpoint = `${API_BASE_URL}?limit=20&has_breeds=1&order=RAND`;
+
+            const response = await fetch(endpoint, API_OPTIONS);
+            if (!response.ok) throw new Error('Network response was not ok');
+
+            const data = await response.json();
+            setCats(data); // save the array of cats in state
+        } catch (err) {
+            console.error(err);
+            setErrorMessage('Something went wrong.');
+        }
+    };
+
+    useEffect(() => {
+        fetchCats();
+    }, [])
+
 
 
     return (
@@ -216,6 +254,35 @@ const TodoList = () => {
                             onChange={(e) => setSearch(e.target.value)}
                         />
                     </div>
+                </div>
+            </div>
+            <div>
+                <h1 className="text-xl font-bold">Cat Gallery 🐱</h1>
+
+                {/* Button to fetch more cats */}
+                <button onClick={fetchCats} className="p-2 bg-blue-500 text-white rounded">
+                    Load Cats
+                </button>
+
+                {/* Error message */}
+                {errorMessage && <p className="text-red-500">{errorMessage}</p>}
+
+                {/* Cat images */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                    {cats.map((cat) => (
+                        <div key={cat.id} className="rounded shadow p-2">
+                            <img
+                                src={cat.url}
+                                alt="Cute cat"
+                                className="w-full h-48 object-cover rounded"
+                            />
+                            {cat.breeds?.[0] && (
+                                <p className="mt-2 text-sm font-semibold">
+                                    {cat.breeds[0].name}
+                                </p>
+                            )}
+                        </div>
+                    ))}
                 </div>
             </div>
         </div>
