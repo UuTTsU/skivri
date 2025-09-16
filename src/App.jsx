@@ -193,28 +193,42 @@ const TodoList = () => {
         },
     };
 
-    const [errorMessage, setErrorMessage] = useState('');
-    const [cats, setCats] = useState([]);
+    const [randomCats, setRandomCats] = useState([]);
+    const [bengalCats, setBengalCats] = useState([]);
+    const [errorMessage, setErrorMessage] = useState("");
 
-    const fetchCats = async () => {
+    // fetch random cats
+    const fetchRandomCats = async () => {
         try {
-            const endpoint = `${API_BASE_URL}?limit=20&has_breeds=1&order=RAND`;
-
-            const response = await fetch(endpoint, API_OPTIONS);
-            if (!response.ok) throw new Error('Network response was not ok');
-
-            const data = await response.json();
-            setCats(data); // save the array of cats in state
+            const endpoint = `${API_BASE_URL}?limit=10&has_breeds=1&order=RAND`;
+            const res = await fetch(endpoint, API_OPTIONS);
+            if (!res.ok) throw new Error("Random cats fetch failed");
+            const data = await res.json();
+            setRandomCats(data);
         } catch (err) {
             console.error(err);
-            setErrorMessage('Something went wrong.');
+            setErrorMessage("Could not load random cats.");
+        }
+    };
+
+    // fetch bengal cats
+    const fetchBengalCats = async () => {
+        try {
+            const endpoint = `${API_BASE_URL}?limit=10&breed_ids=beng&has_breeds=1`;
+            const res = await fetch(endpoint, API_OPTIONS);
+            if (!res.ok) throw new Error("Bengal cats fetch failed");
+            const data = await res.json();
+            setBengalCats(data);
+        } catch (err) {
+            console.error(err);
+            setErrorMessage("Could not load Bengal cats.");
         }
     };
 
     useEffect(() => {
-        fetchCats();
-    }, [])
-
+        fetchRandomCats();
+        fetchBengalCats();
+    }, []);
 
 
     return (
@@ -256,32 +270,43 @@ const TodoList = () => {
                     </div>
                 </div>
             </div>
-            <div>
-                <h1 className="text-xl font-bold">Cat Gallery 🐱</h1>
-
-                {/* Button to fetch more cats */}
-                <button onClick={fetchCats} className="p-2 bg-blue-500 text-white rounded">
-                    Load Cats
-                </button>
-
-                {/* Error message */}
+            <div className="p-6">
                 {errorMessage && <p className="text-red-500">{errorMessage}</p>}
 
-                {/* Cat images */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
-                    {cats.map((cat) => (
-                        <div key={cat.id} className="rounded shadow p-2">
+                {/* Random cats */}
+                <h2 className="text-xl font-bold mb-4">Random Cats</h2>
+                <div className="grid grid-cols-2 gap-4 mb-8">
+                    {randomCats.map((cat) => (
+                        <div key={cat.id} className="border rounded p-2">
                             <img
                                 src={cat.url}
-                                alt="Cute cat"
+                                alt="Random cat"
                                 className="w-full h-48 object-cover rounded"
                             />
-                            {cat.breeds?.[0]?.name && (
+                            {cat.breeds?.[0] && (
                                 <p className="mt-2 text-sm font-semibold">
                                     {cat.breeds[0].name}
                                 </p>
                             )}
+                        </div>
+                    ))}
+                </div>
 
+                {/* Bengal cats */}
+                <h2 className="text-xl font-bold mb-4">Bengal Cats</h2>
+                <div className="grid grid-cols-2 gap-4">
+                    {bengalCats.map((cat) => (
+                        <div key={cat.id} className="border rounded p-2">
+                            <img
+                                src={cat.url}
+                                alt="Bengal cat"
+                                className="w-full h-48 object-cover rounded"
+                            />
+                            {cat.breeds?.[0] && (
+                                <p className="mt-2 text-sm font-semibold">
+                                    {cat.breeds[0].name}
+                                </p>
+                            )}
                         </div>
                     ))}
                 </div>
