@@ -276,11 +276,12 @@ const TodoList = () => {
                                 alt="Cute cat"
                                 className="w-full h-48 object-cover rounded"
                             />
-                            {cat.breeds?.[0] && (
+                            {cat.breeds?.[0]?.name && (
                                 <p className="mt-2 text-sm font-semibold">
                                     {cat.breeds[0].name}
                                 </p>
                             )}
+
                         </div>
                     ))}
                 </div>
