@@ -148,6 +148,7 @@
 
 
 import React, {useEffect, useState} from 'react';
+import Button from "./components/AddNewList.jsx";
 
 const TodoList = () => {
 
@@ -310,6 +311,13 @@ const TodoList = () => {
                         </div>
                     ))}
                 </div>
+            </div>
+
+
+            <div className="p-6">
+                <Button label="Click Me" onClick={() => alert("Hello!")} />
+                <Button label="Cancel" type="secondary" />
+                <Button label="Delete" type="danger" />
             </div>
         </div>
     );
