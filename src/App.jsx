@@ -501,6 +501,9 @@ const MyComponent = () => {
                     </p>
                 </div>
             )}
+
+            // Added some console logs for debugging
+            console.log("Weather component updated at " + new Date());
         </div>
     );
 };
