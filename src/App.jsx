@@ -436,16 +436,15 @@ const MyComponent = () => {
     const [lon, setLon] = useState("");
     const [weatherData, setWeatherData] = useState(null);
     const [errorMessage, setErrorMessage] = useState(null);
-    const [showError, setShowError] = useState(false);
 
     const fetchWeatherData = async () => {
-
-        if (!lat || !lon) {
-            setShowError(true);
-            return;
-        }
-
         try {
+            // Only show error if user clicks button without entering values
+            if (!lat || !lon) {
+                setErrorMessage("Please enter latitude and longitude");
+                return;
+            }
+
             const endpoint = `${API_BASE_URL}?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`;
             const response = await fetch(endpoint);
             if (!response.ok) throw new Error(response.statusText);
@@ -453,7 +452,6 @@ const MyComponent = () => {
             const data = await response.json();
             setWeatherData(data);
             setErrorMessage(null);
-            setShowError(false);
 
         } catch (err) {
             console.log(err);
@@ -470,32 +468,16 @@ const MyComponent = () => {
                 type="text"
                 placeholder="Enter latitude"
                 value={lat}
-                onChange={(e) => {
-                    setLat(e.target.value);
-                    setShowError(false); // hide error when user types
-                }}
-                className={`border p-2 mr-2 ${!lat && showError ? "border-red-500" : ""}`}
+                onChange={(e) => setLat(e.target.value)}
+                className="border p-2 mr-2"
             />
-
-            {!lat && showError && (
-                <p className="text-red-500 text-sm mt-1">Latitude is required</p>
-            )}
-
             <input
                 type="text"
                 placeholder="Enter longitude"
                 value={lon}
-                onChange={(e) => {
-                    setLon(e.target.value);
-                    setShowError(false); // hide error when user types
-                }}
-                className={`border p-2 mr-2 ${!lon && showError ? "border-red-500" : ""}`}
+                onChange={(e) => setLon(e.target.value)}
+                className="border p-2 mr-2"
             />
-
-            {!lon && showError && (
-                <p className="text-red-500 text-sm mt-1">Longitude is required</p>
-            )}
-
             <button
                 onClick={fetchWeatherData}
                 className="bg-blue-500 text-white px-4 py-2 rounded"
